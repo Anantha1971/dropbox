@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropBox Lite - File Sharing</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>DropBox Lite</h1>
+            <p>Upload your files up to 10MB easily and share the link with anyone!</p>
+        </header>
+
+        <!-- Main Workspace Section -->
+        <main class="workspace">
+            <!-- Left Side: Uploader -->
+            <section class="upload-section">
+                <div class="card upload-card" id="drop-zone">
+                    <img class="upload-icon" src="https://img.icons8.com/deco-filled/100/null/upload.png" alt="Cloud Upload" draggable="false">
+                    <h2>Drag & Drop Files Here</h2>
+                    <p class="text-sm">or tap the button below</p>
+                    <form id="uploadForm">
+                        <input type="file" id="fileInput" name="file" required hidden>
+                        <button type="button" class="btn" id="browseBtn">Browse File</button>
+                    </form>
+                    <div id="uploadStatus" class="status-msg"></div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: File List -->
+            <section class="list-section">
+                <div class="card list-card">
+                    <div class="card-header">
+                        <h2>Available Files</h2>
+                        <button class="icon-btn" id="refreshBtn" title="Refresh list">
+                            🔄
+                        </button>
+                    </div>
+                    
+                    <!-- File Container List -->
+                    <ul id="fileList" class="file-list">
+                        <li class="empty-state">Loading your files...</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="script.js"></script>
+</body>
+</html>
